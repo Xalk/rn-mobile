@@ -1,7 +1,7 @@
 import { NavigationContainer } from '@react-navigation/native';
 import React from 'react';
 import {StatusBar, useColorScheme} from 'react-native';
-import GuestNavigator from "@/navigation/GuestNavigator/GuestNavigator";
+import GuestNavigator from "@/navigation/guest-navigator/guest-navigator";
 
 export const Navigator = () => {
     const colorScheme = useColorScheme();

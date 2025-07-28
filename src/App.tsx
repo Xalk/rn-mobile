@@ -2,7 +2,7 @@ import React from 'react';
 import '../global.css'
 import {GluestackUIProvider} from "@/components/ui/gluestack-ui-provider";
 import {initialWindowMetrics, SafeAreaProvider} from 'react-native-safe-area-context';
-import {Navigator} from "@/navigation/Navigator";
+import {Navigator} from "@/navigation/navigator";
 import {QueryClient, QueryClientProvider} from "@tanstack/react-query";
 
 const queryClient = new QueryClient()
