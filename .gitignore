@@ -36,3 +36,8 @@ yarn-error.*
 *.tsbuildinfo
 
 app-example
+
+.idea
+
+src/api/schema.d.ts
+src/api/shema-api.yaml

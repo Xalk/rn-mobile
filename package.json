@@ -3,10 +3,13 @@
   "version": "1.0.0",
   "main": "index.tsx",
   "scripts": {
+    "preinstall": "npx only-allow pnpm",
     "start": "expo start --dev-client",
     "web": "expo start --web",
     "android": "expo run:android",
-    "ios": "expo run:ios"
+    "ios": "expo run:ios",
+    "api:download": "curl -o ./src/api/shema-api.yaml <url>",
+    "api:gen": "pnpm openapi-typescript ./src/api/shema-api.yaml -o ./src/api/schema.d.ts"
   },
   "dependencies": {
     "@expo/metro-runtime": "~5.0.4",
@@ -19,6 +22,7 @@
     "expo-dev-client": "~5.1.7",
     "expo-splash-screen": "~0.30.7",
     "expo-system-ui": "~5.0.6",
+    "openapi-fetch": "^0.14.0",
     "react": "19.0.0",
     "react-dom": "19.0.0",
     "react-native": "0.79.1",
@@ -31,6 +35,7 @@
   "devDependencies": {
     "@babel/core": "^7.20.0",
     "@types/react": "~19.0.10",
+    "openapi-typescript": "^7.8.0",
     "typescript": "^5.7.2"
   },
   "private": true
