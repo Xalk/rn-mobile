@@ -10,7 +10,7 @@
     "scheme": "khamobile",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.xalk.khamobile",
+      "bundleIdentifier": "com.xalk.khamobile"
     },
     "android": {
       "adaptiveIcon": {

@@ -1,4 +1,4 @@
-package com.satya164.reactnavigationtemplate
+package com.xalk.khamobile
 import expo.modules.splashscreen.SplashScreenManager
 
 import android.os.Build
