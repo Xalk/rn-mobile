@@ -6,11 +6,25 @@ import {Navigator} from "@/navigation/navigator";
 import {QueryClient, QueryClientProvider} from "@tanstack/react-query";
 import {useMMKVDevTools} from "@dev-plugins/react-native-mmkv";
 import mmkvStorage from "@/store/mmkv";
+import * as Clipboard from "expo-clipboard";
+import {DevToolsBubble} from "react-native-react-query-devtools";
 
 const queryClient = new QueryClient()
 
 export function App() {
     useMMKVDevTools({storage: mmkvStorage})
+
+    const onCopy = async (text: string) => {
+        try {
+            // For Expo:
+            await Clipboard.setStringAsync(text);
+            // OR for React Native CLI:
+            // await Clipboard.setString(text);
+            return true;
+        } catch {
+            return false;
+        }
+    };
 
     return (
         <>
@@ -19,6 +33,7 @@ export function App() {
                     <SafeAreaProvider initialMetrics={initialWindowMetrics}>
                         <Navigator/>
                     </SafeAreaProvider>
+                    <DevToolsBubble onCopy={onCopy} queryClient={queryClient}/>
                 </QueryClientProvider>
             </GluestackUIProvider>
         </>

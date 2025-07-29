@@ -1,4 +1,4 @@
-import {useAuthStore} from "./auth-store";
+import {useAuthStore} from "../auth-store";
 import {useMutation} from "@tanstack/react-query";
 import {client} from "@/api/client";
 import {ISignInRequest, ISignUpRequest} from "@/store/auth/types";

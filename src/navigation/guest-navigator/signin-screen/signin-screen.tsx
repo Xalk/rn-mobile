@@ -7,7 +7,7 @@ import {HStack} from "@/components/ui/hstack";
 import {Heading} from "@/components/ui/heading";
 import {Image} from "@/components/ui/image";
 import DefaultLayout from "@/components/layouts/default-layout";
-import {useAuthMutations} from "@/store/auth/hooks";
+import {useAuthMutations} from "@/store/auth/hooks/use-auth-mutations";
 import {useTypedNavigation} from "@/hooks/use-typed-navigation";
 
 const SignInScreen: FC = () => {
