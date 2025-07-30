@@ -28,7 +28,7 @@ const SignUpScreen: FC = () => {
     };
 
     return (
-        <DefaultLayout className='px-7'>
+        <DefaultLayout>
             <VStack space="lg">
                 {/* Header */}
                 <VStack space="sm">

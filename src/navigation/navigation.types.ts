@@ -7,7 +7,11 @@ export type TypeRootStackParamList = {
     SignUp: undefined;
 
     // User screens
+    // UserTabs: undefined;
     Home: undefined;
+    Settings: undefined;
+    Profile: undefined;
+    AddTodo: undefined;
 }
 
 export interface IRoute {

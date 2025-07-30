@@ -5,12 +5,16 @@ import React from "react";
 
 const UserStack = createNativeStackNavigator<TypeRootStackParamList>();
 
-const GuestNavigator = () => (
-    <UserStack.Navigator screenOptions={{headerShown: false}}>
-        {userRoutes.map(route => (
-            <UserStack.Screen key={route.name} name={route.name} component={route.component}/>
-        ))}
-    </UserStack.Navigator>
-);
+const UserNavigator = () => {
 
-export default GuestNavigator;
+
+    return (
+        <UserStack.Navigator screenOptions={{headerShown: false}}>
+            {userRoutes.map(route => (
+                <UserStack.Screen key={route.name} name={route.name} component={route.component}/>
+            ))}
+        </UserStack.Navigator>
+    )
+};
+
+export default UserNavigator;

@@ -14,7 +14,7 @@ const WelcomeScreen: FC = () => {
     };
 
     return (
-        <DefaultLayout className='px-7'>
+        <DefaultLayout>
 
             {/* Header */}
             <VStack space="lg">
