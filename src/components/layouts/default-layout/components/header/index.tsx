@@ -25,7 +25,7 @@ const Header: FC<HeaderProps> = ({
 
     return (
         <View
-            className="relative z-10 mt-4 flex-row items-center justify-center bg-transparent px-12 py-2"
+            className="relative z-10 mt-4 flex-row items-center justify-center bg-transparent px-12 py-2 border-b border-b-solid border-b-[#bbbbbb]"
             {...rest}>
             {defaultBack && (
                 <TouchableOpacity
