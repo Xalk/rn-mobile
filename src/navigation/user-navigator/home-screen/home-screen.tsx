@@ -89,7 +89,7 @@ const HomeScreen = () => {
 
                 {/* Todos List */}
                 <FlatList
-                    data={todos?.slice(0, 10) || []}
+                    data={todos}
                     renderItem={({item}) => <TodoCard todo={item}/>}
                     keyExtractor={(item) => item.id.toString()}
                     showsVerticalScrollIndicator={false}

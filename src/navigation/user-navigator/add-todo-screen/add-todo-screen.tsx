@@ -1,12 +1,14 @@
 import React, {FC, useState} from 'react';
 import DefaultLayout from "@/components/layouts/default-layout";
 import {VStack} from "@/components/ui/vstack";
-import {Button, ButtonIcon, ButtonText} from "@/components/ui/button";
+import {Button, ButtonIcon, ButtonSpinner, ButtonText} from "@/components/ui/button";
 import {Input, InputField} from "@/components/ui/input";
 import {FormControl, FormControlLabel, FormControlLabelText} from "@/components/ui/form-control";
 import {useTypedNavigation} from "@/hooks/use-typed-navigation";
 import {Plus} from "lucide-react-native";
 import {Toast, ToastDescription, ToastTitle, useToast} from "@/components/ui/toast";
+import {useAddTodoMutation} from "@/store/todo/hooks/use-add-todo-mutation";
+import TodoSuccessToast from "@/navigation/user-navigator/add-todo-screen/components/todo-success-toast";
 
 interface AddTodoScreenProps {
 
@@ -15,52 +17,33 @@ interface AddTodoScreenProps {
 const AddTodoScreen: FC<AddTodoScreenProps> = ({}) => {
     const [title, setTitle] = useState('');
 
-    const [isLoading, setIsLoading] = useState(false);
-
     const {navigate, goBack} = useTypedNavigation();
     const toast = useToast();
+    const {mutateAsync: addTodo, isPending} = useAddTodoMutation()
 
     const handleSaveTodo = async () => {
         if (!title.trim()) return;
 
-        setIsLoading(true);
 
-        try {
-            // TODO: Add your save todo logic here
-            const newTodo = {
-                title: title.trim(),
-                completed: false,
-            };
+        const newTodo = {
+            title: title.trim(),
+            completed: false,
+            userId: 1
+        };
 
-            console.log('Saving todo:', newTodo);
+        await addTodo(newTodo);
 
-            // Simulate API call
-            await new Promise(resolve => setTimeout(resolve, 1000));
+        toast.show({
+            id: Math.random().toString(36).substring(2, 9),
+            placement: "top",
+            duration: 3000,
+            render: ({id}) => <TodoSuccessToast uniqueToastId={id}/>,
+        });
+        // Navigate back on success
+        goBack();
 
-            toast.show({
-                id: Math.random().toString(36).substring(2, 9),
-                placement: "top",
-                duration: 3000,
-                render: ({ id }) => {
-                    const uniqueToastId = "toast-" + id
-                    return (
-                        <Toast nativeID={uniqueToastId} action="muted" variant="solid">
-                            <ToastTitle>Todo saved</ToastTitle>
-                            <ToastDescription>
-                                Your todo has been saved
-                            </ToastDescription>
-                        </Toast>
-                    )
-                },
-            });
-            // Navigate back on success
-            goBack();
-        } catch (error) {
-            console.error('Error saving todo:', error);
-        } finally {
-            setIsLoading(false);
-        }
     };
+
     return (
         <DefaultLayout className=''>
             <DefaultLayout.Header
@@ -95,11 +78,13 @@ const AddTodoScreen: FC<AddTodoScreenProps> = ({}) => {
                         onPress={handleSaveTodo}
                         className="bg-primary-600 rounded-xl"
                         size="lg"
-                        isDisabled={!title.trim() || isLoading}
+                        isDisabled={!title.trim() || isPending}
                     >
-                        <ButtonIcon as={Plus} className="mr-2"/>
+                        {
+                            isPending ? <ButtonSpinner/> : <ButtonIcon as={Plus} className="mr-2"/>
+                        }
                         <ButtonText className="font-semibold">
-                            {isLoading ? 'Creating Todo...' : 'Create Todo'}
+                            {isPending ? 'Creating Todo...' : 'Create Todo'}
                         </ButtonText>
                     </Button>
 
@@ -108,7 +93,7 @@ const AddTodoScreen: FC<AddTodoScreenProps> = ({}) => {
                         onPress={goBack}
                         className="rounded-xl"
                         size="lg"
-                        isDisabled={isLoading}
+                        isDisabled={isPending}
                     >
                         <ButtonText className="text-typography-700">
                             Cancel

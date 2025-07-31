@@ -5,7 +5,7 @@ export interface ITodo {
     userId: number
 }
 
-const BASE_URL = '${BASE_URL}'
+const BASE_URL = 'http://192.168.0.103:3000'
 
 export const todoService = {
     getAllTodos: async () => {
@@ -18,7 +18,7 @@ export const todoService = {
         const todos = await response.json()
         return todos as ITodo[]
     },
-    postTodo: async (todo: ITodo) => {
+    postTodo: async (todo: Partial<ITodo>) => {
         const response = await fetch(`${BASE_URL}/todos`, {
             method: 'POST',
             body: JSON.stringify(todo),
