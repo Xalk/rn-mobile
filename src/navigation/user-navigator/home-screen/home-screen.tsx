@@ -12,14 +12,21 @@ import {useTodoQuery} from "@/store/todo/hooks/use-todo-query";
 import {Circle, Plus} from "lucide-react-native";
 import TodoCard from "@/navigation/user-navigator/home-screen/components/todo-card";
 import EmptyList from "@/navigation/user-navigator/home-screen/components/empty-list";
+import {useDeleteTodoMutation} from "@/store/todo/hooks/use-delete-todo-mutation";
 
 const HomeScreen = () => {
 
     const {data: todos, isError, isPending, error} = useTodoQuery()
+    const {mutate: deleteTodo} = useDeleteTodoMutation()
+
     const {navigate} = useTypedNavigation();
 
     const handleAddTodoClick = () => {
         navigate('AddTodo')
+    }
+
+    const handleDeleteTodoClick = (id: number) => {
+        deleteTodo(id)
     }
 
     if (isPending) {
@@ -34,7 +41,6 @@ const HomeScreen = () => {
     }
 
     if (isError) {
-        console.log(error)
         return (
             <DefaultLayout>
                 <VStack className="flex-1 justify-center items-center" space="md">
@@ -49,8 +55,8 @@ const HomeScreen = () => {
         )
     }
 
-    const completedTodos = todos?.filter(todo => todo.completed) || [];
-    const pendingTodos = todos?.filter(todo => !todo.completed) || [];
+    // const completedTodos = todos?.filter(todo => todo.completed) || [];
+    // const pendingTodos = todos?.filter(todo => !todo.completed) || [];
 
     return (
         <DefaultLayout>
@@ -63,11 +69,11 @@ const HomeScreen = () => {
                         </Heading>
                         <HStack className="items-center" space="md">
                             <Text className="text-typography-500">
-                                {pendingTodos.length} pending
+                                0 pending
                             </Text>
                             <Text className="text-typography-300">•</Text>
                             <Text className="text-typography-500">
-                                {completedTodos.length} completed
+                                0 completed
                             </Text>
                         </HStack>
                     </VStack>
@@ -90,7 +96,7 @@ const HomeScreen = () => {
                 {/* Todos List */}
                 <FlatList
                     data={todos}
-                    renderItem={({item}) => <TodoCard todo={item}/>}
+                    renderItem={({item}) => <TodoCard todo={item} onDelete={handleDeleteTodoClick}/>}
                     keyExtractor={(item) => item.id.toString()}
                     showsVerticalScrollIndicator={false}
                     contentContainerStyle={{flexGrow: 1, paddingBottom: 20}}

@@ -7,7 +7,6 @@ export const useAddTodoMutation = () => {
 
     return useMutation({
         mutationFn: async (data: ITodoRequest) => {
-            await new Promise(resolve => setTimeout(resolve, 3000)); // Simulate network delay
             return await todoService.postTodo(data)
         },
         onSuccess: () => {
