@@ -5,7 +5,7 @@ export interface ITodo {
     userId: number
 }
 
-const BASE_URL = 'http://192.168.0.103:3000'
+const BASE_URL = 'http://192.168.0.205:3000'
 
 export const todoService = {
     getAllTodos: async () => {
