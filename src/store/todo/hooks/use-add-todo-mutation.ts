@@ -9,8 +9,8 @@ export const useAddTodoMutation = () => {
         mutationFn: async (data: ITodoRequest) => {
             return await todoService.postTodo(data)
         },
-        onSuccess: () => {
-            queryClient.invalidateQueries({
+        onSuccess: async () => {
+           await queryClient.invalidateQueries({
                 queryKey: ['todos']
             })
         }
