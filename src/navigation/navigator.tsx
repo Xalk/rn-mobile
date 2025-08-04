@@ -9,7 +9,7 @@ import BottomMenu from "@/components/layouts/default-layout/bottom-menu";
 export const Navigator = () => {
     const colorScheme = useColorScheme();
     const {isAuthenticated} = useAuthStore()
-    const navigator = useMemo(() => (isAuthenticated ? (<><UserNavigator/></>) : <GuestNavigator/>), [isAuthenticated]);
+    const navigator = useMemo(() => (isAuthenticated ? (<UserNavigator/>) : <GuestNavigator/>), [isAuthenticated]);
 
     const [currentRoute, setCurrentRoute] = useState<string | undefined>(
         undefined
@@ -38,10 +38,10 @@ export const Navigator = () => {
                     translucent
                 />
                 {navigator}
-                {
-                    isAuthenticated && <BottomMenu nav={navRef.navigate} currentRoute={currentRoute}/>
-                }
             </NavigationContainer>
+            {
+                isAuthenticated && <BottomMenu nav={navRef.navigate} currentRoute={currentRoute}/>
+            }
         </>
     );
 };
