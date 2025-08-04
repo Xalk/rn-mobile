@@ -12,6 +12,7 @@ export type TypeRootStackParamList = {
     Settings: undefined;
     Profile: undefined;
     AddTodo: undefined;
+    EditTodo: {todoId: number};
 }
 
 export interface IRoute {

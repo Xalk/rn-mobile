@@ -14,7 +14,7 @@ interface ITodo {
 interface TodoCardProps {
     todo: ITodo;
     onToggleComplete: (todo: ITodo) => void;
-    onEdit?: (todo: ITodo) => void;
+    onEdit: (todo: ITodo) => void;
     onDelete?: (id: number) => void;
 }
 
@@ -29,7 +29,7 @@ const TodoCard: FC<TodoCardProps> = ({
     };
 
     const handleEdit = () => {
-        onEdit?.(todo);
+        onEdit(todo);
     };
 
     const handleDelete = () => {

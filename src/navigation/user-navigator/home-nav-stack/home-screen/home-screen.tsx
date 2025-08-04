@@ -36,6 +36,10 @@ const HomeScreen = () => {
         editTodo({id: todo.id, completed: !todo.completed})
     }
 
+    const handleEditTodoClick = (todo: ITodo) => {
+        navigate('EditTodo', {todoId: todo.id})
+    }
+
     if (isPending) {
         return (
             <DefaultLayout>
@@ -104,7 +108,7 @@ const HomeScreen = () => {
                 <FlatList
                     data={todos}
                     renderItem={({item}) => <TodoCard todo={item} onDelete={handleDeleteTodoClick}
-                                                      onToggleComplete={handleCompleteTodoClick}/>}
+                                                      onToggleComplete={handleCompleteTodoClick} onEdit={handleEditTodoClick}/>}
                     keyExtractor={(item) => item.id.toString()}
                     showsVerticalScrollIndicator={false}
                     contentContainerStyle={{flexGrow: 1, paddingBottom: 20}}
