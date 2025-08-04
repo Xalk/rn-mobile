@@ -10,8 +10,8 @@ import {Box} from "@/components/ui/box";
 import {useTypedNavigation} from "@/hooks/use-typed-navigation";
 import {useTodoQuery} from "@/store/todo/hooks/use-todo-query";
 import {Circle, Plus} from "lucide-react-native";
-import TodoCard from "@/navigation/user-navigator/home-screen/components/todo-card";
-import EmptyList from "@/navigation/user-navigator/home-screen/components/empty-list";
+import TodoCard from "./components/todo-card";
+import EmptyList from "./components/empty-list";
 import {useDeleteTodoMutation} from "@/store/todo/hooks/use-delete-todo-mutation";
 
 const HomeScreen = () => {

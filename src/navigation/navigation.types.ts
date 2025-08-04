@@ -8,7 +8,7 @@ export type TypeRootStackParamList = {
 
     // User screens
     // UserTabs: undefined;
-    Home: undefined;
+    HomeMain: undefined;
     Settings: undefined;
     Profile: undefined;
     AddTodo: undefined;

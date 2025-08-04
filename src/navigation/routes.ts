@@ -1,11 +1,12 @@
 import {IRoute} from "./navigation.types";
 import WelcomeScreen from "@/navigation/guest-navigator/welcome-screen/welcome-screen";
-import HomeScreen from "@/navigation/user-navigator/home-screen/home-screen";
 import SignInScreen from "@/navigation/guest-navigator/signin-screen/signin-screen";
 import SignUpScreen from "@/navigation/guest-navigator/signup-screen/signup-screen";
 import SettingsScreen from "@/navigation/user-navigator/settings-screen/settings-screen";
 import ProfileScreen from "@/navigation/user-navigator/profile-screen/profile-screen";
-import AddTodoScreen from "@/navigation/user-navigator/add-todo-screen/add-todo-screen";
+import HomeScreen from "@/navigation/user-navigator/home-nav-stack/home-screen/home-screen";
+import AddTodoScreen from "@/navigation/user-navigator/home-nav-stack/add-todo-screen/add-todo-screen";
+
 
 export const guestRoutes: IRoute[] = [
     {
@@ -24,7 +25,7 @@ export const guestRoutes: IRoute[] = [
 
 export const userRoutes: IRoute[] = [
     {
-        name: 'Home',
+        name: 'HomeMain',
         component: HomeScreen
     },
     {

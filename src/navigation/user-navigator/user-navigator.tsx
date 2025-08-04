@@ -1,20 +1,32 @@
-import {createNativeStackNavigator} from "@react-navigation/native-stack";
-import {TypeRootStackParamList} from "@/navigation/navigation.types";
-import {userRoutes} from "@/navigation/routes";
-import React from "react";
+import React, {FC} from 'react';
+import UserTabBar from "@/components/layouts/user-bottom-tab";
+import SettingsScreen from "@/navigation/user-navigator/settings-screen/settings-screen";
+import ProfileScreen from "@/navigation/user-navigator/profile-screen/profile-screen";
+import {createBottomTabNavigator} from "@react-navigation/bottom-tabs";
+import HomeStackNavigator from "@/navigation/user-navigator/home-nav-stack";
 
-const UserStack = createNativeStackNavigator<TypeRootStackParamList>();
+interface UserTabNavigatorProps {
 
-const UserNavigator = () => {
+}
 
+const UserTabNavigator: FC<UserTabNavigatorProps> = ({}) => {
+    const Tab = createBottomTabNavigator();
 
     return (
-        <UserStack.Navigator screenOptions={{headerShown: false}}>
-            {userRoutes.map(route => (
-                <UserStack.Screen key={route.name} name={route.name} component={route.component}/>
-            ))}
-        </UserStack.Navigator>
-    )
+        <Tab.Navigator
+            screenOptions={{
+                headerShown: false
+            }}
+            tabBar={(props) => <UserTabBar {...props} />}
+        >
+            <Tab.Screen
+                name="Home"
+                component={HomeStackNavigator}
+            />
+            <Tab.Screen name="Settings" component={SettingsScreen}/>
+            <Tab.Screen name="Profile" component={ProfileScreen}/>
+        </Tab.Navigator>
+    );
 };
 
-export default UserNavigator;
+export default UserTabNavigator;

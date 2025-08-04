@@ -6,9 +6,9 @@ import {Input, InputField} from "@/components/ui/input";
 import {FormControl, FormControlLabel, FormControlLabelText} from "@/components/ui/form-control";
 import {useTypedNavigation} from "@/hooks/use-typed-navigation";
 import {Plus} from "lucide-react-native";
-import {Toast, ToastDescription, ToastTitle, useToast} from "@/components/ui/toast";
+import {useToast} from "@/components/ui/toast";
 import {useAddTodoMutation} from "@/store/todo/hooks/use-add-todo-mutation";
-import TodoSuccessToast from "@/navigation/user-navigator/add-todo-screen/components/todo-success-toast";
+import TodoSuccessToast from "./components/todo-success-toast";
 
 interface AddTodoScreenProps {
 
