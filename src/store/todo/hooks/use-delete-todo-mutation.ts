@@ -32,8 +32,5 @@ export const useDeleteTodoMutation = () => {
         onSettled: () => {
             queryClient.invalidateQueries({ queryKey: ['todos'] })
         },
-        // onSuccess: (_, todoId) => {
-        //     queryClient.setQueriesData({queryKey: ['todos']}, (oldTodos: ITodo[]) => oldTodos?.filter(todo => todo.id !== todoId))
-        // }
     })
 }

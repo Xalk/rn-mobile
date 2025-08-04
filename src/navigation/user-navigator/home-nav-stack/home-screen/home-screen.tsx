@@ -13,11 +13,14 @@ import {Circle, Plus} from "lucide-react-native";
 import TodoCard from "./components/todo-card";
 import EmptyList from "./components/empty-list";
 import {useDeleteTodoMutation} from "@/store/todo/hooks/use-delete-todo-mutation";
+import {useEditTodoMutation} from "@/store/todo/hooks/use-edit-todo-mutation";
+import {ITodo} from "@/api/todo.service";
 
 const HomeScreen = () => {
 
     const {data: todos, isError, isPending, error} = useTodoQuery()
     const {mutate: deleteTodo} = useDeleteTodoMutation()
+    const {mutate: editTodo} = useEditTodoMutation()
 
     const {navigate} = useTypedNavigation();
 
@@ -27,6 +30,10 @@ const HomeScreen = () => {
 
     const handleDeleteTodoClick = (id: number) => {
         deleteTodo(id)
+    }
+
+    const handleCompleteTodoClick = (todo: ITodo) => {
+        editTodo({id: todo.id, completed: !todo.completed})
     }
 
     if (isPending) {
@@ -96,7 +103,8 @@ const HomeScreen = () => {
                 {/* Todos List */}
                 <FlatList
                     data={todos}
-                    renderItem={({item}) => <TodoCard todo={item} onDelete={handleDeleteTodoClick}/>}
+                    renderItem={({item}) => <TodoCard todo={item} onDelete={handleDeleteTodoClick}
+                                                      onToggleComplete={handleCompleteTodoClick}/>}
                     keyExtractor={(item) => item.id.toString()}
                     showsVerticalScrollIndicator={false}
                     contentContainerStyle={{flexGrow: 1, paddingBottom: 20}}
