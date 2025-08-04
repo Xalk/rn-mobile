@@ -55,8 +55,8 @@ const HomeScreen = () => {
         )
     }
 
-    // const completedTodos = todos?.filter(todo => todo.completed) || [];
-    // const pendingTodos = todos?.filter(todo => !todo.completed) || [];
+    const completedTodos = todos?.filter(todo => todo.completed) || [];
+    const pendingTodos = todos?.filter(todo => !todo.completed) || [];
 
     return (
         <DefaultLayout>
@@ -69,11 +69,11 @@ const HomeScreen = () => {
                         </Heading>
                         <HStack className="items-center" space="md">
                             <Text className="text-typography-500">
-                                0 pending
+                                {pendingTodos.length} pending
                             </Text>
                             <Text className="text-typography-300">•</Text>
                             <Text className="text-typography-500">
-                                0 completed
+                                {completedTodos.length} completed
                             </Text>
                         </HStack>
                     </VStack>
