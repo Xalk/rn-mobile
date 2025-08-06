@@ -25,7 +25,7 @@ const UserTabBar: React.FC<BottomTabBarProps> = ({
                                                      navigation
                                                  }) => {
     return (
-        <View className="bg-white border-t border-gray-200 shadow-lg">
+        <View className="bg-white border-t border-gray-200 shadow-lg dark:bg-gray-800">
             <View className="flex-row px-2 py-3 pb-6">
                 {state.routes.map((route, index) => {
                     const isFocused = state.index === index;

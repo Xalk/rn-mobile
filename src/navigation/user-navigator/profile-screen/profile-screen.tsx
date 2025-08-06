@@ -19,7 +19,7 @@ const ProfileScreen: FC<ProfileScreenProps> = ({}) => {
     return (
         <DefaultLayout>
             <DefaultLayout.Header title='Profile'/>
-            <VStack className='flex-1 justify-between'>
+            <VStack className='flex-1 justify-between px-4'>
                 <Text>Profile Screen</Text>
                 <Button onPress={handleLogout}>
                     <ButtonText>

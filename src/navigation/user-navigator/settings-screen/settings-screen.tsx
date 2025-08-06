@@ -1,15 +1,16 @@
-import React, { FC } from 'react';
-import { View, Text } from 'react-native';
+import React from 'react';
+import DefaultLayout from "@/components/layouts/default-layout";
+import ThemeSwitch from "./components/theme-switch";
+import {VStack} from "@/components/ui/vstack";
 
-interface SettingsScreenProps {
-
-}
-
-const SettingsScreen: FC<SettingsScreenProps> = ({  }) => {
+const SettingsScreen = () => {
   return (
-    <View>
-      <Text>Settings Screen</Text>
-    </View>
+    <DefaultLayout>
+        <DefaultLayout.Header title='Settings'/>
+       <VStack className='mt-4 px-4'>
+           <ThemeSwitch/>
+       </VStack>
+    </DefaultLayout>
   );
 };
 

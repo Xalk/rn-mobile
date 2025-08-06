@@ -26,7 +26,7 @@ const DefaultLayout: FC<DefaultLayoutProps> & { Header: typeof Header; ScrollVie
     const insets = useSafeAreaInsets();
 
     const containerClassNames = [
-        'flex-1 bg-white dark:bg-main-black relative px-7',
+        'flex-1 bg-white dark:bg-gray-700 relative',
         withHorizontalPadding ? '' : '',
         isLoading ? 'items-center justify-center' : '',
     ]
