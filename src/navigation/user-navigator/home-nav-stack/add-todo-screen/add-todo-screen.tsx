@@ -2,13 +2,14 @@ import React, {FC, useState} from 'react';
 import DefaultLayout from "@/components/layouts/default-layout";
 import {VStack} from "@/components/ui/vstack";
 import {Button, ButtonIcon, ButtonSpinner, ButtonText} from "@/components/ui/button";
+import {Text} from "@/components/ui/text";
 import {Input, InputField} from "@/components/ui/input";
 import {FormControl, FormControlLabel, FormControlLabelText} from "@/components/ui/form-control";
 import {useTypedNavigation} from "@/hooks/use-typed-navigation";
 import {Plus} from "lucide-react-native";
-import {useToast} from "@/components/ui/toast";
 import {useAddTodoMutation} from "@/store/todo/hooks/use-add-todo-mutation";
 import TodoSuccessToast from "./components/todo-success-toast";
+import {useToast} from "@/components/ui/toast";
 
 interface AddTodoScreenProps {
 
@@ -17,9 +18,11 @@ interface AddTodoScreenProps {
 const AddTodoScreen: FC<AddTodoScreenProps> = ({}) => {
     const [title, setTitle] = useState('');
 
-    const {navigate, goBack} = useTypedNavigation();
-    const toast = useToast();
-    const {mutateAsync: addTodo, isPending} = useAddTodoMutation()
+    const {goBack} = useTypedNavigation();
+    const toast = useToast()
+    const {mutate: addTodo, isPending} = useAddTodoMutation()
+
+    const [errorMessage, setErrorMessage] = useState('');
 
     const handleSaveTodo = async () => {
         if (!title.trim()) return;
@@ -31,17 +34,21 @@ const AddTodoScreen: FC<AddTodoScreenProps> = ({}) => {
             userId: 1
         };
 
-        await addTodo(newTodo);
-
-        toast.show({
-            id: Math.random().toString(36).substring(2, 9),
-            placement: "top",
-            duration: 3000,
-            render: ({id}) => <TodoSuccessToast uniqueToastId={id}/>,
+        addTodo(newTodo, {
+            onSuccess: () => {
+                toast.show({
+                    id: Math.random().toString(36).substring(2, 9),
+                    placement: "top",
+                    duration: 3000,
+                    render: ({id}) => <TodoSuccessToast uniqueToastId={id}/>,
+                })
+                goBack();
+                setTitle('');
+            },
+            onError: (error) => {
+                setErrorMessage(error.message);
+            }
         });
-        // Navigate back on success
-        goBack();
-
     };
 
     return (
@@ -70,6 +77,8 @@ const AddTodoScreen: FC<AddTodoScreenProps> = ({}) => {
                             />
                         </Input>
                     </FormControl>
+                    {/* Error Message */}
+                    {errorMessage && <Text className="text-red-500">{errorMessage}</Text>}
                 </VStack>
 
                 {/* Action Buttons */}

@@ -7,49 +7,76 @@ export interface ITodo {
 
 const BASE_URL = 'http://192.168.0.205:3000'
 
+// Helper function to handle response and throw errors for non-2xx status codes
+const handleResponse = async <T>(response: Response): Promise<T> => {
+    if (!response.ok) {
+        let errorMessage = `HTTP ${response.status}: ${response.statusText}`;
+
+        try {
+            // Try to get error details from response body
+            const errorData = await response.json();
+            if (errorData.message) {
+                errorMessage = errorData.message;
+            } else if (errorData.error) {
+                errorMessage = errorData.error;
+            }
+        } catch {
+            // If response body is not JSON, use the default error message
+        }
+
+        throw new Error(errorMessage);
+    }
+
+    return response.json() as Promise<T>;
+}
+
 export const todoService = {
-    getAllTodos: async () => {
+    getAllTodos: async (): Promise<ITodo[]> => {
         const response = await fetch(`${BASE_URL}/todos`, {
             method: 'GET',
             headers: {
                 'Content-type': 'application/json; charset=UTF-8',
             },
-        })
-        const todos = await response.json()
-        return todos as ITodo[]
+        });
+
+        return handleResponse<ITodo[]>(response);
     },
-    postTodo: async (todo: Partial<ITodo>) => {
+
+    postTodo: async (todo: Partial<ITodo>): Promise<ITodo> => {
         const response = await fetch(`${BASE_URL}/todos`, {
             method: 'POST',
             body: JSON.stringify(todo),
             headers: {
                 'Content-type': 'application/json; charset=UTF-8',
             },
-        })
-        const newTodo = await response.json()
-        return newTodo as ITodo
+        });
+
+        return handleResponse<ITodo>(response);
     },
-    updateTodo: async (todo: Partial<ITodo>) => {
+
+    updateTodo: async (todo: Partial<ITodo>): Promise<ITodo> => {
         const response = await fetch(`${BASE_URL}/todos/${todo.id}`, {
             method: 'PATCH',
             body: JSON.stringify(todo),
             headers: {
                 'Content-type': 'application/json; charset=UTF-8',
             },
-        })
-        const updatedTodo = await response.json()
-        return updatedTodo as ITodo
+        });
+
+        return handleResponse<ITodo>(response);
     },
-    deleteTodo: async (id: number) => {
+
+    deleteTodo: async (id: number): Promise<ITodo> => {
         const response = await fetch(`${BASE_URL}/todos/${id}`, {
             method: 'DELETE',
-        })
-        const deletedTodo = await response.json()
-        return deletedTodo as ITodo
+        });
+
+        return handleResponse<ITodo>(response);
     },
-    getTodoById: async (id: number) => {
-        const response = await fetch(`${BASE_URL}/todos/${id}`)
-        const todo = await response.json()
-        return todo as ITodo
+
+    getTodoById: async (id: number): Promise<ITodo> => {
+        const response = await fetch(`${BASE_URL}/todos/${id}`);
+
+        return handleResponse<ITodo>(response);
     }
 }

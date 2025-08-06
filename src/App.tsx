@@ -3,13 +3,12 @@ import '../global.css'
 import {GluestackUIProvider} from "@/components/ui/gluestack-ui-provider";
 import {initialWindowMetrics, SafeAreaProvider} from 'react-native-safe-area-context';
 import {Navigator} from "@/navigation/navigator";
-import {QueryClient, QueryClientProvider} from "@tanstack/react-query";
+import {QueryClientProvider} from "@tanstack/react-query";
 import {useMMKVDevTools} from "@dev-plugins/react-native-mmkv";
 import mmkvStorage from "@/store/mmkv";
 import * as Clipboard from "expo-clipboard";
 import {DevToolsBubble} from "react-native-react-query-devtools";
-
-const queryClient = new QueryClient()
+import {queryClient} from "@/config/tanstack-instance";
 
 export function App() {
     useMMKVDevTools({storage: mmkvStorage})
@@ -30,10 +29,13 @@ export function App() {
         <>
             <GluestackUIProvider>
                 <QueryClientProvider client={queryClient}>
+
                     <SafeAreaProvider initialMetrics={initialWindowMetrics}>
                         <Navigator/>
                     </SafeAreaProvider>
                     <DevToolsBubble onCopy={onCopy} queryClient={queryClient}/>
+
+
                 </QueryClientProvider>
             </GluestackUIProvider>
         </>
