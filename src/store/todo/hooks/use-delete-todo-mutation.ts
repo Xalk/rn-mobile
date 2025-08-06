@@ -32,5 +32,6 @@ export const useDeleteTodoMutation = () => {
         onSettled: () => {
             queryClient.invalidateQueries({ queryKey: ['todos'] })
         },
+        meta: { globalErrorHandler: 'off' }
     })
 }

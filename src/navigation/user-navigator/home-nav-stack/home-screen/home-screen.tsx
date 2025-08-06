@@ -15,6 +15,7 @@ import EmptyList from "./components/empty-list";
 import {useDeleteTodoMutation} from "@/store/todo/hooks/use-delete-todo-mutation";
 import {useEditTodoMutation} from "@/store/todo/hooks/use-edit-todo-mutation";
 import {ITodo} from "@/api/todo.service";
+import {useGlobalToast} from "@/hooks/use-global-toast";
 
 const HomeScreen = () => {
 
@@ -23,13 +24,21 @@ const HomeScreen = () => {
     const {mutate: editTodo} = useEditTodoMutation()
 
     const {navigate} = useTypedNavigation();
+    const toast = useGlobalToast();
 
     const handleAddTodoClick = () => {
         navigate('AddTodo')
     }
 
     const handleDeleteTodoClick = (id: number) => {
-        deleteTodo(id)
+        deleteTodo(id, {
+            onError: (error) => {
+                toast.error(error.message);
+            },
+            onSuccess: () => {
+                toast.success('Todo deleted successfully');
+            }
+        })
     }
 
     const handleCompleteTodoClick = (todo: ITodo) => {
