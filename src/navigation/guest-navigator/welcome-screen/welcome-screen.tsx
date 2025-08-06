@@ -15,9 +15,7 @@ const WelcomeScreen: FC = () => {
 
     return (
         <DefaultLayout>
-
-            {/* Header */}
-            <VStack space="lg">
+            <VStack space="lg" className='px-4'>
                 <Heading size="3xl" className='text-center'>
                     TodoApp
                 </Heading>

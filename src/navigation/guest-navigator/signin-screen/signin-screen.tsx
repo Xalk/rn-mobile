@@ -30,7 +30,7 @@ const SignInScreen: FC = () => {
 
     return (
         <DefaultLayout>
-            <VStack space="lg">
+            <VStack space="lg" className='px-4'>
                 {/* Header */}
                 <VStack space="sm">
                     <Heading size="3xl" className='text-center'>
