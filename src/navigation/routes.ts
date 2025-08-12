@@ -7,6 +7,7 @@ import ProfileScreen from "@/navigation/user-navigator/profile-screen/profile-sc
 import HomeScreen from "@/navigation/user-navigator/home-nav-stack/home-screen/home-screen";
 import AddTodoScreen from "@/navigation/user-navigator/home-nav-stack/add-todo-screen/add-todo-screen";
 import EditTodoScreen from "@/navigation/user-navigator/home-nav-stack/edit-todo-screen/edit-todo-screen";
+import NotificationsScreen from "@/navigation/user-navigator/notifications-screen/notifications-screen";
 
 
 export const guestRoutes: IRoute[] = [
@@ -44,5 +45,9 @@ export const userRoutes: IRoute[] = [
     {
         name: 'EditTodo',
         component: EditTodoScreen
+    },
+    {
+        name: 'Notifications',
+        component: NotificationsScreen
     }
 ]

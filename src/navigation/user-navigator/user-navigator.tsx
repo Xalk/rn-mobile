@@ -4,6 +4,8 @@ import SettingsScreen from "@/navigation/user-navigator/settings-screen/settings
 import ProfileScreen from "@/navigation/user-navigator/profile-screen/profile-screen";
 import {createBottomTabNavigator} from "@react-navigation/bottom-tabs";
 import HomeStackNavigator from "@/navigation/user-navigator/home-nav-stack";
+import {createNativeStackNavigator} from "@react-navigation/native-stack";
+import NotificationsScreen from "@/navigation/user-navigator/notifications-screen/notifications-screen";
 
 interface UserTabNavigatorProps {
 
@@ -29,4 +31,15 @@ const UserTabNavigator: FC<UserTabNavigatorProps> = ({}) => {
     );
 };
 
-export default UserTabNavigator;
+const AppNavigator = () => {
+    const RootStack = createNativeStackNavigator();
+
+    return (
+            <RootStack.Navigator screenOptions={{ headerShown: false }}>
+                <RootStack.Screen name="MainTabs" component={UserTabNavigator} />
+                <RootStack.Screen name="Notifications" component={NotificationsScreen} />
+            </RootStack.Navigator>
+    );
+};
+
+export default AppNavigator;

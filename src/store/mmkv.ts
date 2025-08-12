@@ -15,6 +15,9 @@ export const mmkvStorage = {
     removeItem: (name: string) => {
         return storage.delete(name);
     },
+    clearAll: (): void => {
+        storage.clearAll();
+    },
 };
 
 export default storage

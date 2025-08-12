@@ -41,3 +41,7 @@ app-example
 
 src/api/schema.d.ts
 src/api/shema-api.yaml
+
+# Firebase config
+google-services.json
+android/app/google-services.json

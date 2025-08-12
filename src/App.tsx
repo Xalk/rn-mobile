@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect} from 'react';
 import '../global.css'
 import {GluestackUIProvider} from "@/components/ui/gluestack-ui-provider";
 import {initialWindowMetrics, SafeAreaProvider} from 'react-native-safe-area-context';
@@ -9,6 +9,9 @@ import mmkvStorage from "@/store/mmkv";
 import * as Clipboard from "expo-clipboard";
 import {DevToolsBubble} from "react-native-react-query-devtools";
 import {queryClient} from "@/config/tanstack-instance";
+import {useNotificationStore} from "@/store/notifications/notification-store";
+import {PermissionsAndroid} from "react-native";
+import messaging from '@react-native-firebase/messaging';
 
 export function App() {
     useMMKVDevTools({storage: mmkvStorage})
@@ -24,6 +27,22 @@ export function App() {
             return false;
         }
     };
+
+    const requestPermission = async () =>{
+        await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.POST_NOTIFICATIONS);
+        const authstatus= await messaging().requestPermission();
+        const enabled= authstatus === messaging.AuthorizationStatus.AUTHORIZED
+        if (enabled) {
+            const token =await messaging().getToken();
+            console.log("the token is = ", token);
+            // send this token to server and save it for future use
+        }
+    };
+
+
+    useEffect(() => {
+        useNotificationStore.getState().initializeNotifications().catch(console.error);
+    }, []);
 
     return (
         <>

@@ -38,7 +38,7 @@ const Header: FC<HeaderProps> = ({
             {customTitle
                 ? customTitle
                 : title && (
-                <Text className="font-outfit-semi-bold text-xl text-main-black dark:text-white">
+                <Text className="font-bold text-xl text-main-black dark:text-white">
                     {title}
                 </Text>
             )}
