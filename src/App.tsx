@@ -52,9 +52,8 @@ export function App() {
                     <SafeAreaProvider initialMetrics={initialWindowMetrics}>
                         <Navigator/>
                     </SafeAreaProvider>
-                    <DevToolsBubble onCopy={onCopy} queryClient={queryClient}/>
-
-
+                    {/* Only show DevToolsBubble in development */}
+                    {__DEV__ && <DevToolsBubble onCopy={onCopy} queryClient={queryClient}/>}
                 </QueryClientProvider>
             </GluestackUIProvider>
         </>
