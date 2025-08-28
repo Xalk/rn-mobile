@@ -1,9 +1,11 @@
-import {NavigationContainer} from '@react-navigation/native';
+import {LinkingOptions, NavigationContainer} from '@react-navigation/native';
 import React, {useMemo} from 'react';
 import {StatusBar, useColorScheme} from 'react-native';
 import GuestNavigator from "@/navigation/guest-navigator/guest-navigator";
 import UserNavigator from "@/navigation/user-navigator/user-navigator";
 import {useAuthStore} from "@/store/auth/auth-store";
+import {linking} from "@/config/linking";
+import {TypeRootStackParamList} from "@/navigation/navigation.types";
 
 export const Navigator = () => {
     const colorScheme = useColorScheme();
@@ -12,7 +14,7 @@ export const Navigator = () => {
 
     return (
         <>
-            <NavigationContainer>
+            <NavigationContainer linking={linking as LinkingOptions<TypeRootStackParamList>}>
                 <StatusBar
                     barStyle={colorScheme === 'dark' ? 'light-content' : 'dark-content'}
                     backgroundColor="transparent"

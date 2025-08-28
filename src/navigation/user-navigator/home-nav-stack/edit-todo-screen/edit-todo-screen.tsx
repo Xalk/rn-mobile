@@ -5,7 +5,7 @@ import {Button, ButtonIcon, ButtonSpinner, ButtonText} from "@/components/ui/but
 import {Input, InputField} from "@/components/ui/input";
 import {FormControl, FormControlLabel, FormControlLabelText} from "@/components/ui/form-control";
 import {useTypedNavigation} from "@/hooks/use-typed-navigation";
-import {Plus} from "lucide-react-native";
+import {Plus, Copy} from "lucide-react-native";
 import {useToast} from "@/components/ui/toast";
 import TodoSuccessToast from "@/navigation/user-navigator/home-nav-stack/add-todo-screen/components/todo-success-toast";
 import {useEditTodoMutation} from "@/store/todo/hooks/use-edit-todo-mutation";
@@ -13,8 +13,9 @@ import {useGetByIdTodoQuery} from "@/store/todo/hooks/use-get-by-id-todo-query";
 import {useTypedRoute} from "@/hooks/use-typed-route";
 import TodoErrorToast from "@/navigation/user-navigator/home-nav-stack/edit-todo-screen/todo-error-toast";
 import MapView, {MapPressEvent, Marker} from "react-native-maps";
-import {StyleSheet, View} from "react-native";
+import {StyleSheet, View, Clipboard} from "react-native";
 import {Text} from "@/components/ui/text";
+import {HStack} from "@/components/ui/hstack";
 
 const EditTodoScreen = () => {
     const {params: {todoId}} = useTypedRoute<'EditTodo'>();
@@ -38,8 +39,8 @@ const EditTodoScreen = () => {
     }, [todo]);
 
     const handleMapPress = (event: MapPressEvent) => {
-        const { latitude, longitude } = event.nativeEvent.coordinate;
-        setLocation({ latitude, longitude });
+        const {latitude, longitude} = event.nativeEvent.coordinate;
+        setLocation({latitude, longitude});
     };
 
     const handleSaveTodo = async () => {
@@ -70,6 +71,32 @@ const EditTodoScreen = () => {
                 duration: 3000,
                 render: ({id}) => <TodoErrorToast uniqueToastId={id}/>,
             });
+        }
+    };
+
+    // Generate deep link URL
+    const generateDeepLink = () => {
+        return `khamobile://todo/${todoId}`;
+    };
+
+    // Copy deep link to clipboard
+    const handleCopyLink = async () => {
+        try {
+            const deepLink = generateDeepLink();
+            await Clipboard.setString(deepLink);
+
+            toast.show({
+                id: Math.random().toString(36).substring(2, 9),
+                placement: "top",
+                duration: 2000,
+                render: ({id}) => (
+                    <View className="bg-green-500 p-3 rounded-lg">
+                        <Text className="text-white">Link copied to clipboard!</Text>
+                    </View>
+                ),
+            });
+        } catch (error) {
+            console.error('Error copying to clipboard:', error);
         }
     };
 
@@ -123,6 +150,17 @@ const EditTodoScreen = () => {
         <DefaultLayout className=''>
             <DefaultLayout.Header
                 title='Edit Todo'
+                customRight={
+                    <Button
+                        onPress={handleCopyLink}
+                        size="sm"
+                        className="p-2"
+                        variant="outline"
+                        action="secondary"
+                    >
+                        <ButtonIcon as={Copy} size="md" className="text-typography-600"/>
+                    </Button>
+                }
             />
 
             <VStack className="flex-1 px-4 py-6" space="lg">
@@ -185,7 +223,7 @@ const EditTodoScreen = () => {
                             <ButtonIcon as={Plus} className="mr-2"/>
                         )}
                         <ButtonText className="font-semibold">
-                            {isUpdating ? 'Updating Todo...' : 'Update Todo'} {/* Changed text */}
+                            {isUpdating ? 'Updating Todo...' : 'Update Todo'}
                         </ButtonText>
                     </Button>
 
