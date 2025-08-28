@@ -45,3 +45,4 @@ src/api/shema-api.yaml
 # Firebase config
 google-services.json
 android/app/google-services.json
+/android/.kotlin/errors
