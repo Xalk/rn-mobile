@@ -3,6 +3,10 @@ export interface ITodo {
     title: string
     completed: boolean
     userId: number
+    location: {
+        latitude: number
+        longitude: number
+    } | null
 }
 
 const BASE_URL = 'http://192.168.0.205:3000'

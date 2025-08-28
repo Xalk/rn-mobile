@@ -12,11 +12,15 @@ import {useEditTodoMutation} from "@/store/todo/hooks/use-edit-todo-mutation";
 import {useGetByIdTodoQuery} from "@/store/todo/hooks/use-get-by-id-todo-query";
 import {useTypedRoute} from "@/hooks/use-typed-route";
 import TodoErrorToast from "@/navigation/user-navigator/home-nav-stack/edit-todo-screen/todo-error-toast";
+import MapView, {MapPressEvent, Marker} from "react-native-maps";
+import {StyleSheet, View} from "react-native";
+import {Text} from "@/components/ui/text";
 
 const EditTodoScreen = () => {
     const {params: {todoId}} = useTypedRoute<'EditTodo'>();
 
     const [title, setTitle] = useState('');
+    const [location, setLocation] = useState<{ latitude: number; longitude: number } | null>(null);
 
     const {navigate, goBack} = useTypedNavigation();
     const toast = useToast();
@@ -29,8 +33,14 @@ const EditTodoScreen = () => {
     useEffect(() => {
         if (todo) {
             setTitle(todo.title);
+            setLocation(todo.location);
         }
     }, [todo]);
+
+    const handleMapPress = (event: MapPressEvent) => {
+        const { latitude, longitude } = event.nativeEvent.coordinate;
+        setLocation({ latitude, longitude });
+    };
 
     const handleSaveTodo = async () => {
         if (!title.trim() || !todo) return;
@@ -39,6 +49,7 @@ const EditTodoScreen = () => {
             const updatedTodo = {
                 ...todo,
                 title: title.trim(),
+                location,
             };
 
             await editTodo(updatedTodo);
@@ -129,11 +140,35 @@ const EditTodoScreen = () => {
                                 placeholder="What needs to be done?"
                                 value={title}
                                 onChangeText={setTitle}
-                                autoFocus
                                 returnKeyType="done"
                             />
                         </Input>
                     </FormControl>
+
+                    {
+                        todo.location && (
+                            <View className="h-64 mt-3 rounded-xl overflow-hidden border border-gray-300">
+                                <MapView
+                                    style={styles.map}
+                                    initialRegion={{
+                                        latitude: todo.location.latitude,
+                                        longitude: todo.location.longitude,
+                                        latitudeDelta: 0.001,
+                                        longitudeDelta: 0.001,
+                                    }}
+                                    zoomControlEnabled
+                                    onPress={handleMapPress}
+                                >
+                                    {location && <Marker coordinate={location}/>}
+                                </MapView>
+                                {location && (
+                                    <Text className="text-center text-typography-500 mt-2">
+                                        Selected: {location.latitude.toFixed(5)}, {location.longitude.toFixed(5)}
+                                    </Text>
+                                )}
+                            </View>
+                        )
+                    }
                 </VStack>
 
                 {/* Action Buttons */}
@@ -170,5 +205,11 @@ const EditTodoScreen = () => {
         </DefaultLayout>
     );
 };
+
+const styles = StyleSheet.create({
+    map: {
+        ...StyleSheet.absoluteFillObject,
+    },
+});
 
 export default EditTodoScreen;
